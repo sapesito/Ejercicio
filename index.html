@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Saltos de Angel v6.3</title><meta name="theme-color" content="#f7f2ea"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Saltos"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%23f2541b%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2752%27 text-anchor=%27middle%27%3E%F0%9F%AA%A2%3C/text%3E%3C/svg%3E"><style>
+<title>Saltos v6.5</title><meta name="theme-color" content="#f7f2ea"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Saltos"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%23f2541b%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2752%27 text-anchor=%27middle%27%3E%F0%9F%AA%A2%3C/text%3E%3C/svg%3E"><style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f7f2ea;color:#17130f;padding-bottom:110px}
 .wrap{max-width:760px;margin:0 auto;padding:20px 16px}h1{font-size:34px;margin:8px 0}.sub{color:#7a6f63}
 .card{background:#fff;border:1px solid #eadfce;border-radius:26px;padding:20px;margin:14px 0;box-shadow:0 8px 30px rgba(90,60,20,.06)}
@@ -28,11 +28,11 @@ body.training{padding:0;overflow:hidden}body.training .tabs,body.training h1,bod
 body.training .stage{position:fixed;inset:0;max-height:none;aspect-ratio:auto;border-radius:0;z-index:20}
 #bigCount{display:none}body.training #bigCount{display:block;position:fixed;z-index:30;left:0;right:0;top:8vh;text-align:center;color:#fff;font-size:34vw;font-weight:900;line-height:1;text-shadow:0 6px 30px rgba(0,0,0,.55);pointer-events:none}
 #bigSerie{display:none}body.training #bigSerie{display:block;position:fixed;z-index:30;left:0;right:0;top:calc(8vh + 36vw);text-align:center;color:#fff;font-size:24px;font-weight:800;text-shadow:0 3px 16px rgba(0,0,0,.6);pointer-events:none}
-#trainBar{display:none}body.training #trainBar{display:flex;position:fixed;z-index:31;left:16px;right:16px;bottom:28px;gap:10px}
+#trainBar{display:none}#trainBar .sensBtn{flex:0 0 62px;font-size:14px;padding:15px 6px}body.training #trainBar{display:flex;position:fixed;z-index:31;left:16px;right:16px;bottom:28px;gap:10px}
 #trainBar button{flex:1;background:rgba(255,255,255,.92);color:#17130f;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 @media(max-width:520px){.logros{grid-template-columns:repeat(2,1fr)}.count b{font-size:72px}}
 </style></head><body><div class="wrap">
-<section id="entrenar" class="on"><p class="sub" id="saludo">Buenas tardes, Angel</p><h1>¿Listo para saltar? <small style="font-size:14px;color:#7a6f63">v6.3</small></h1>
+<section id="entrenar" class="on"><p class="sub" id="saludo">Buenas tardes, Angel</p><h1>¿Listo para saltar? <small style="font-size:14px;color:#7a6f63">v6.5</small></h1>
 <div class="card"><label>Modo</label><select id="modo"><option>Solo salta</option><option>5 minutos</option><option>Meta 500</option><option>Meta 1000</option><option>Intervalos 30/30</option></select>
 <div class="stage"><video id="video" playsinline muted></video><canvas id="canvas"></canvas><div class="hud"><span class="pill" id="state">Sin cámara</span><span class="pill" id="clock">00:00</span></div></div>
 <div class="count"><b id="total">0</b><div>Serie actual: <b id="serie">0</b></div>
@@ -59,25 +59,27 @@ body.training .stage{position:fixed;inset:0;max-height:none;aspect-ratio:auto;bo
 <label>Mostrar esqueleto</label><select id="esqueleto"><option value="1">Sí</option><option value="0">No</option></select>
 <button class="primary" id="saveSettings">Guardar ajustes</button></div>
 <div class="card"><h2>📷 Guía de cámara</h2><ol style="line-height:1.7"><li>Abre la app desde su URL HTTPS de GitHub Pages, no desde el repo.</li><li>Toca Activar cámara y acepta el permiso.</li><li>Pon el celular a 2-3 metros, cuerpo completo, luz de frente.</li><li>Si no te ve: Ajustes del iPhone → Safari → Cámara → Permitir.</li></ol>
-<button class="sec" onclick="localStorage.removeItem('saltosPerfil');location.reload()" style="width:100%;margin-bottom:10px">Cambiar de perfil</button><button class="sec" id="exportBtn" style="width:100%">Exportar mis datos</button>
+<button class="sec" onclick="localStorage.removeItem('saltosPerfil');localStorage.removeItem('saltosPerfilId');location.reload()" style="width:100%;margin-bottom:10px">Cambiar de perfil</button><button class="sec" id="exportBtn" style="width:100%">Exportar mis datos</button>
 <button class="sec" id="importBtn" style="width:100%;margin-top:10px">Importar mis datos</button><input type="file" id="importFile" accept="application/json" style="display:none">
 <small>Exporta de vez en cuando: tu historial vive en este navegador y si borras los datos de Safari se va con ellos.</small></div></section>
 </div>
-<div id="bigCount">0</div><div id="bigSerie">Serie 0 · 00:00</div><div id="trainBar"><button id="fsPause">Pausar</button><button id="fsFinish">Terminar</button></div>
+<div id="bigCount">0</div><div id="bigSerie">Serie 0 · 00:00</div><div id="trainBar"><button class="sensBtn" id="sensDown">Sens −</button><button id="fsPause">Pausar</button><button id="fsFinish">Terminar</button><button class="sensBtn" id="sensUp">Sens +</button></div>
 <div id="gate" style="display:none;position:fixed;inset:0;background:#f7f2ea;z-index:50;padding:28px 20px">
 <h1>¿Quién salta hoy?</h1><p class="sub">Cada perfil guarda sus saltos, logros y ajustes por separado, con su PIN de 4 dígitos.</p>
 <div class="card"><label>Tu nombre</label><input id="gateName" placeholder="Angel, Héctor...">
 <label>PIN de 4 dígitos</label><input id="gatePin" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
 <button class="primary" id="gateBtn">Entrar</button><p id="gateMsg" style="color:#b45309;font-weight:800"></p></div></div>
 <script>
+const normPerfil=n=>(n||'').trim().replace(/\s+/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 (function(){const perfil=localStorage.getItem('saltosPerfil');
+ if(perfil&&!localStorage.getItem('saltosPerfilId')){const id=normPerfil(perfil);localStorage.setItem('saltosPerfilId',id);const pinViejo=localStorage.getItem('saltosPin_'+perfil);if(pinViejo&&!localStorage.getItem('saltosPin_'+id))localStorage.setItem('saltosPin_'+id,pinViejo)}
  if(!perfil){document.getElementById('gate').style.display='block'}
- document.getElementById('gateBtn').onclick=()=>{const n=document.getElementById('gateName').value.trim(),pin=document.getElementById('gatePin').value.trim();
+ document.getElementById('gateBtn').onclick=()=>{const n=document.getElementById('gateName').value.trim().replace(/\s+/g,' '),pin=document.getElementById('gatePin').value.trim(),id=normPerfil(n);
   if(!n||!/^\d{4}$/.test(pin)){document.getElementById('gateMsg').textContent='Pon tu nombre y un PIN de 4 dígitos.';return}
-  const key='saltosPin_'+n,saved=localStorage.getItem(key);
+  const key='saltosPin_'+id,saved=localStorage.getItem(key)||localStorage.getItem('saltosPin_'+n);
   if(saved&&saved!==pin){document.getElementById('gateMsg').textContent='PIN incorrecto para '+n;return}
   if(!saved)localStorage.setItem(key,pin);
-  localStorage.setItem('saltosPerfil',n);location.reload()};
+  localStorage.setItem('saltosPerfil',n);localStorage.setItem('saltosPerfilId',id);location.reload()};
 })();
 </script>
 <nav class="tabs"><button data-t="entrenar" class="on">🪢<br>Entrenar</button><button data-t="progreso">🏆<br>Progreso</button><button data-t="historial">📊<br>Historial</button><button data-t="ajustes">⚙️<br>Ajustes</button></nav>
@@ -88,11 +90,37 @@ body.training .stage{position:fixed;inset:0;max-height:none;aspect-ratio:auto;bo
 const $=id=>document.getElementById(id);
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&running&&!wakeLock){try{wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>wakeLock=null)}catch(e){}}});
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));$(b.dataset.t).classList.add('on');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');render()});
-if(!localStorage.getItem('saltosHistorial_'+(localStorage.getItem('saltosPerfil')||'Angel')))localStorage.setItem('saltosHistorial_'+(localStorage.getItem('saltosPerfil')||'Angel'),JSON.stringify([{fecha:'19/12/2026',total:1010,series:0,mejor:100,tiempo:'18:00',rpm:212,modo:'Solo salta'}]));
-else{const h0=JSON.parse(localStorage.getItem('saltosHistorial_'+(localStorage.getItem('saltosPerfil')||'Angel')));let ch=false;h0.forEach(x=>{if(x.fecha==='19/12/2026'&&x.total===1010&&x.mejor===1010){x.mejor=100;x.series=0;ch=true}});if(ch)localStorage.setItem('saltosHistorial_'+(localStorage.getItem('saltosPerfil')||'Angel'),JSON.stringify(h0))}
-let settings=JSON.parse(localStorage.getItem('saltosSettings_'+(localStorage.getItem('saltosPerfil')||'Angel'))||'{"nombre":"Angel","peso":72,"meta":500,"voz":100,"esqueleto":1}');
-let total=0,serie=0,series=[],running=false,paused=false,startTime=null,elapsed=0,lastJump=0,jumpTimes=[],baseline=null,airborne=false,smoothY=null,maxRpm=0,metaCelebrada=false,ultimoIntervalo=-1,finAvisado=false,wakeLock=null,readyAt=0;
-const hist=()=>JSON.parse(localStorage.getItem('saltosHistorial_'+(localStorage.getItem('saltosPerfil')||'Angel'))||'[]');
+const perfilNombre=localStorage.getItem('saltosPerfil')||'Angel';
+const perfilId=localStorage.getItem('saltosPerfilId')||normPerfil(perfilNombre);
+const histKey='saltosHistorial_'+perfilId,settingsKey='saltosSettings_'+perfilId;
+const semillaAngel={fecha:'19/12/2026',total:1010,series:0,mejor:100,tiempo:'18:00',rpm:212,modo:'Solo salta'};
+const esSemilla=x=>x&&x.fecha==='19/12/2026'&&x.total===1010&&x.tiempo==='18:00'&&x.rpm===212&&(x.mejor===100||x.mejor===1010);
+const corrigeSemilla=h=>{h.forEach(x=>{if(esSemilla(x)){x.mejor=100;x.series=0}});return h};
+// INIT-PERFIL-INICIO
+(function(){
+ let h=null;try{h=JSON.parse(localStorage.getItem(histKey)||localStorage.getItem('saltosHistorial_'+perfilNombre)||'null')}catch(e){}
+ const limpieza='saltosLimpiezaV64_'+perfilId;
+ if(perfilId==='angel'){
+  let legado=null;try{legado=JSON.parse(localStorage.getItem('saltosHistorial')||'null')}catch(e){}
+  if(!localStorage.getItem(limpieza)&&Array.isArray(legado)){
+   const base=corrigeSemilla(legado),vistos=new Set(base.map(x=>JSON.stringify(x)));
+   (Array.isArray(h)?corrigeSemilla(h):[]).forEach(x=>{const k=JSON.stringify(x);if(!vistos.has(k)){base.push(x);vistos.add(k)}});
+   h=base;
+  }
+  if(!Array.isArray(h))h=[Object.assign({},semillaAngel)];
+ }else{
+  if(!Array.isArray(h))h=[];
+  if(!localStorage.getItem(limpieza))h=h.filter(x=>!esSemilla(x));
+ }
+ localStorage.setItem(histKey,JSON.stringify(corrigeSemilla(h)));
+ localStorage.setItem(limpieza,'1');
+})();
+// INIT-PERFIL-FIN
+let settings=null;try{settings=JSON.parse(localStorage.getItem(settingsKey)||localStorage.getItem('saltosSettings_'+perfilNombre)||'null')}catch(e){}
+if(!settings)settings={nombre:perfilNombre,peso:72,meta:500,voz:100,esqueleto:1};
+if(perfilId!=='angel'&&settings.nombre==='Angel')settings.nombre=perfilNombre;
+let total=0,serie=0,series=[],running=false,paused=false,startTime=null,elapsed=0,lastJump=0,jumpTimes=[],baseline=null,airborne=false,smoothY=null,maxRpm=0,metaCelebrada=false,ultimoIntervalo=-1,finAvisado=false,wakeLock=null,readyAt=0,camStarted=false,detPrev=null,detPrevDiff=0,detMaxY=null,detPeakY=null;
+const hist=()=>JSON.parse(localStorage.getItem(histKey)||'[]');
 const fmt=s=>{s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')};
 const parseF=f=>{const[a,b,c]=f.split('/').map(Number);return new Date(c,b-1,a)};
 function stats(){const h=hist(),ahora=new Date(),hoy=ahora.toLocaleDateString('es-MX');
@@ -161,6 +189,7 @@ setInterval(()=>{if(running&&!paused&&serie>0&&Date.now()-lastJump>4000)closeSer
   if(modo==='5 minutos'&&elapsed>=300&&!finAvisado){finAvisado=true;paused=true;$('pauseBtn').textContent='Seguir';if(serie>0)closeSerie();$('msg').textContent='⏱️ ¡5 minutos! Sesión completa, guárdala.';voz('Cinco minutos. Sesión completa.')}
   if(modo==='Intervalos 30/30'){const bloque=Math.floor(elapsed/30);if(bloque!==ultimoIntervalo){ultimoIntervalo=bloque;const salta=bloque%2===0;$('msg').textContent=salta?'🟢 ¡Salta! 30 segundos':'🔵 Descansa 30 segundos';voz(salta?'Salta':'Descansa')}}}
  const now=Date.now();jumpTimes=jumpTimes.filter(t=>now-t<60000);$('rpm').textContent=jumpTimes.length},500);
+function resetDetector(){window._hist=[];window._samples=[];smoothY=null;detPrev=null;detPrevDiff=0;detMaxY=null;detPeakY=null}
 function registerJump(){const now=Date.now();if(now-lastJump<220||now<readyAt)return;lastJump=now;total++;serie++;jumpTimes.push(now);
  jumpTimes=jumpTimes.filter(t=>now-t<60000);maxRpm=Math.max(maxRpm,jumpTimes.length);
  if(navigator.vibrate)navigator.vibrate(15);
@@ -172,40 +201,47 @@ function onResults(res){const c=$('canvas'),ctx=c.getContext('2d');c.width=res.i
  if(!res.poseLandmarks){$('state').textContent='No te veo 👀';return}
  $('state').textContent=paused?'Pausado':'Contando 🟢';
  if(Number(settings.esqueleto)){drawConnectors(ctx,res.poseLandmarks,POSE_CONNECTIONS,{color:'#22c55e',lineWidth:3});drawLandmarks(ctx,res.poseLandmarks,{color:'#fff',fillColor:'#f2541b',radius:3})}
- if(paused||!running)return;const lm=res.poseLandmarks,hipY=((lm[23].y+lm[24].y)/2)*.6+((lm[27].y+lm[28].y)/2)*.4;
+ if(paused||!running)return;if(Date.now()<readyAt){resetDetector();$('state').textContent='Calibrando… ponte en tu lugar';return}const lm=res.poseLandmarks,hipY=((lm[23].y+lm[24].y)/2)*.6+((lm[27].y+lm[28].y)/2)*.4;
  smoothY=smoothY===null?hipY:smoothY*.3+hipY*.7;
- // detección por picos: cada vez que el cuerpo llega a su punto más alto y empieza a bajar, es un salto
- window._hist=window._hist||[];window._hist.push(smoothY);if(window._hist.length>5)window._hist.shift();
+ // detección por giro en el punto más alto: no depende de cuántos cuadros por segundo procese el celular
+ const nowMs=Date.now();window._samples=(window._samples||[]).filter(x=>nowMs-x.t<600);window._samples.push({t:nowMs,y:smoothY});
  const prom=.006-(Number($('sens').value)-5)*.0008;
- if(window._hist.length===5){const a=window._hist,mid=a[2];
-  if(mid===Math.min(...a)&&a[0]-mid>prom&&a[4]-mid>prom*.4)registerJump()}
- $('state').textContent='Contando 🟢 · señal '+(Math.round((Math.max(...window._hist)-Math.min(...window._hist))*1000))}
-$('startBtn').onclick=async()=>{try{const pose=new Pose({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5/'+f});
+ if(detPrev===null){detPrev=smoothY;detMaxY=smoothY;detPeakY=smoothY;detPrevDiff=0}
+ else{const diff=smoothY-detPrev;
+  if(diff<0)detPeakY=Math.min(detPeakY,smoothY);else detMaxY=Math.max(detMaxY,smoothY);
+  if(detPrevDiff<0&&diff>=0){if(detMaxY-detPeakY>prom)registerJump();detMaxY=smoothY;detPeakY=smoothY}
+  detPrevDiff=diff;detPrev=smoothY}
+ const ys=window._samples.map(x=>x.y);
+ $('state').textContent='Contando 🟢 · señal '+(Math.round((Math.max(...ys)-Math.min(...ys))*1000))}
+$('startBtn').onclick=async()=>{if(camStarted){running=true;paused=false;$('pauseBtn').textContent='Pausar';$('fsPause').textContent='Pausar';resetDetector();document.body.classList.add('training');readyAt=Date.now()+3000;startTime=readyAt-elapsed*1000;$('msg').textContent='Ponte en posición… cuentas en 3 segundos';voz('En posición. Tres, dos, uno, salta.');return}try{const pose=new Pose({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5/'+f});
  pose.setOptions({modelComplexity:0,smoothLandmarks:true,minDetectionConfidence:.6,minTrackingConfidence:.6});pose.onResults(onResults);
  const cam=new Camera($('video'),{onFrame:async()=>{await pose.send({image:$('video')})},width:480,height:640});await cam.start();
- running=true;document.body.classList.add('training');readyAt=Date.now()+3000;startTime=readyAt-elapsed*1000;$('startBtn').textContent='Cámara activa ✓';$('startBtn').disabled=true;
+ camStarted=true;running=true;paused=false;resetDetector();document.body.classList.add('training');readyAt=Date.now()+3000;startTime=readyAt-elapsed*1000;$('startBtn').textContent='Volver a pantalla completa';
  $('msg').textContent='Ponte en posición… cuentas en 3 segundos';voz('En posición. Tres, dos, uno, salta.');
  try{wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>wakeLock=null)}catch(e){}
  }catch(e){$('msg').textContent='No pude abrir la cámara. Revisa el permiso.'}};
 $('tapBtn').onclick=()=>{if(!running){running=true;startTime=Date.now()}registerJump()};
-$('pauseBtn').onclick=e=>{paused=!paused;e.target.textContent=paused?'Seguir':'Pausar';if(paused){if(startTime)elapsed=(Date.now()-startTime)/1000;if(serie>0)closeSerie()}else if(running)startTime=Date.now()-elapsed*1000};
+$('pauseBtn').onclick=e=>{paused=!paused;$('pauseBtn').textContent=paused?'Seguir':'Pausar';$('fsPause').textContent=paused?'Seguir':'Pausar';if(paused){if(startTime)elapsed=(Date.now()-startTime)/1000;if(serie>0)closeSerie()}else if(running){resetDetector();readyAt=Date.now()+1500;startTime=readyAt-elapsed*1000}};
 $('resetBtn').onclick=()=>{total=0;serie=0;series=[];jumpTimes=[];maxRpm=0;metaCelebrada=false;ultimoIntervalo=-1;finAvisado=false;elapsed=0;startTime=Date.now();$('clock').textContent='00:00';$('msg').textContent='';render()};
 $('modo').onchange=()=>{metaCelebrada=false;ultimoIntervalo=-1;finAvisado=false};
 $('saveBtn').onclick=()=>{if(serie>0)closeSerie();if(total===0)return;const h=hist();
  h.push({fecha:new Date().toLocaleDateString('es-MX'),total,series:series.length,mejor:Math.max(0,...series),tiempo:fmt(elapsed),rpm:maxRpm,modo:$('modo').value});
- localStorage.setItem('saltosHistorial_'+(localStorage.getItem('saltosPerfil')||'Angel'),JSON.stringify(h));total=0;serie=0;series=[];jumpTimes=[];maxRpm=0;metaCelebrada=false;ultimoIntervalo=-1;finAvisado=false;elapsed=0;startTime=Date.now();$('clock').textContent='00:00';render();$('msg').textContent='Sesión guardada 💪'};
+ localStorage.setItem(histKey,JSON.stringify(h));total=0;serie=0;series=[];jumpTimes=[];maxRpm=0;metaCelebrada=false;ultimoIntervalo=-1;finAvisado=false;elapsed=0;startTime=Date.now();$('clock').textContent='00:00';render();$('msg').textContent='Sesión guardada 💪'};
 $('sens').oninput=e=>$('sensVal').textContent=['','muy baja','muy baja','baja','baja','media','media','alta','alta','muy alta','máxima'][e.target.value];
 $('nombre').value=settings.nombre;$('peso').value=settings.peso;$('meta').value=settings.meta;$('voz').value=settings.voz;$('esqueleto').value=settings.esqueleto;
 $('saveSettings').onclick=()=>{settings={nombre:$('nombre').value,peso:Number($('peso').value),meta:Number($('meta').value),voz:Number($('voz').value),esqueleto:Number($('esqueleto').value)};
- localStorage.setItem('saltosSettings_'+(localStorage.getItem('saltosPerfil')||'Angel'),JSON.stringify(settings));render();alert('Ajustes guardados')};
-$('exportBtn').onclick=()=>{const a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(localStorage.getItem('saltosHistorial_'+(localStorage.getItem('saltosPerfil')||'Angel')));a.download='saltos-datos.json';a.click()};
+ localStorage.setItem(settingsKey,JSON.stringify(settings));render();alert('Ajustes guardados')};
+$('exportBtn').onclick=()=>{const a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(localStorage.getItem(histKey));a.download='saltos-datos.json';a.click()};
 $('importBtn').onclick=()=>$('importFile').click();
 $('importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
  r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d)||!d.every(x=>x.fecha&&typeof x.total==='number'))throw 0;
-  localStorage.setItem('saltosHistorial_'+(localStorage.getItem('saltosPerfil')||'Angel'),JSON.stringify(d));render();alert('Datos importados: '+d.length+' entrenamientos')}catch(_){alert('Ese archivo no es un respaldo válido de Saltos')}};
+  localStorage.setItem(histKey,JSON.stringify(d));render();alert('Datos importados: '+d.length+' entrenamientos')}catch(_){alert('Ese archivo no es un respaldo válido de Saltos')}};
  r.readAsText(f)};
 
 $('fsPause').onclick=()=>$('pauseBtn').click();
-$('fsFinish').onclick=()=>{document.body.classList.remove('training');if(serie>0)closeSerie();window.scrollTo(0,0)};
+$('fsFinish').onclick=()=>{document.body.classList.remove('training');if(!paused&&startTime)elapsed=Math.max(0,(Date.now()-startTime)/1000);paused=true;$('pauseBtn').textContent='Seguir';$('fsPause').textContent='Seguir';if(serie>0)closeSerie();$('clock').textContent=fmt(elapsed);window.scrollTo(0,0);$('msg').textContent='Sesión en pausa. Guarda o vuelve a pantalla completa para seguir.'};
+function bumpSens(d){const el=$('sens');el.value=Math.min(10,Math.max(1,Number(el.value)+d));el.dispatchEvent(new Event('input'));$('msg').textContent='Sensibilidad: '+$('sensVal').textContent}
+$('sensDown').onclick=()=>bumpSens(-1);
+$('sensUp').onclick=()=>bumpSens(1);
 render();
 </script></body></html>
