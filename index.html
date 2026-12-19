@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Saltos de Angel v6.2</title><meta name="theme-color" content="#f7f2ea"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Saltos"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%23f2541b%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2752%27 text-anchor=%27middle%27%3E%F0%9F%AA%A2%3C/text%3E%3C/svg%3E"><style>
+<title>Saltos de Angel v6.3</title><meta name="theme-color" content="#f7f2ea"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Saltos"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%23f2541b%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2752%27 text-anchor=%27middle%27%3E%F0%9F%AA%A2%3C/text%3E%3C/svg%3E"><style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f7f2ea;color:#17130f;padding-bottom:110px}
 .wrap{max-width:760px;margin:0 auto;padding:20px 16px}h1{font-size:34px;margin:8px 0}.sub{color:#7a6f63}
 .card{background:#fff;border:1px solid #eadfce;border-radius:26px;padding:20px;margin:14px 0;box-shadow:0 8px 30px rgba(90,60,20,.06)}
@@ -32,7 +32,7 @@ body.training .stage{position:fixed;inset:0;max-height:none;aspect-ratio:auto;bo
 #trainBar button{flex:1;background:rgba(255,255,255,.92);color:#17130f;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 @media(max-width:520px){.logros{grid-template-columns:repeat(2,1fr)}.count b{font-size:72px}}
 </style></head><body><div class="wrap">
-<section id="entrenar" class="on"><p class="sub" id="saludo">Buenas tardes, Angel</p><h1>¿Listo para saltar? <small style="font-size:14px;color:#7a6f63">v6.2</small></h1>
+<section id="entrenar" class="on"><p class="sub" id="saludo">Buenas tardes, Angel</p><h1>¿Listo para saltar? <small style="font-size:14px;color:#7a6f63">v6.3</small></h1>
 <div class="card"><label>Modo</label><select id="modo"><option>Solo salta</option><option>5 minutos</option><option>Meta 500</option><option>Meta 1000</option><option>Intervalos 30/30</option></select>
 <div class="stage"><video id="video" playsinline muted></video><canvas id="canvas"></canvas><div class="hud"><span class="pill" id="state">Sin cámara</span><span class="pill" id="clock">00:00</span></div></div>
 <div class="count"><b id="total">0</b><div>Serie actual: <b id="serie">0</b></div>
@@ -59,11 +59,28 @@ body.training .stage{position:fixed;inset:0;max-height:none;aspect-ratio:auto;bo
 <label>Mostrar esqueleto</label><select id="esqueleto"><option value="1">Sí</option><option value="0">No</option></select>
 <button class="primary" id="saveSettings">Guardar ajustes</button></div>
 <div class="card"><h2>📷 Guía de cámara</h2><ol style="line-height:1.7"><li>Abre la app desde su URL HTTPS de GitHub Pages, no desde el repo.</li><li>Toca Activar cámara y acepta el permiso.</li><li>Pon el celular a 2-3 metros, cuerpo completo, luz de frente.</li><li>Si no te ve: Ajustes del iPhone → Safari → Cámara → Permitir.</li></ol>
-<button class="sec" id="exportBtn" style="width:100%">Exportar mis datos</button>
+<button class="sec" onclick="localStorage.removeItem('saltosPerfil');location.reload()" style="width:100%;margin-bottom:10px">Cambiar de perfil</button><button class="sec" id="exportBtn" style="width:100%">Exportar mis datos</button>
 <button class="sec" id="importBtn" style="width:100%;margin-top:10px">Importar mis datos</button><input type="file" id="importFile" accept="application/json" style="display:none">
 <small>Exporta de vez en cuando: tu historial vive en este navegador y si borras los datos de Safari se va con ellos.</small></div></section>
 </div>
-<div id="bigCount">0</div><div id="bigSerie">Serie 0 · 00:00</div><div id="trainBar"><button id="fsPause">Pausar</button><button id="fsFinish">Terminar</button></div><nav class="tabs"><button data-t="entrenar" class="on">🪢<br>Entrenar</button><button data-t="progreso">🏆<br>Progreso</button><button data-t="historial">📊<br>Historial</button><button data-t="ajustes">⚙️<br>Ajustes</button></nav>
+<div id="bigCount">0</div><div id="bigSerie">Serie 0 · 00:00</div><div id="trainBar"><button id="fsPause">Pausar</button><button id="fsFinish">Terminar</button></div>
+<div id="gate" style="display:none;position:fixed;inset:0;background:#f7f2ea;z-index:50;padding:28px 20px">
+<h1>¿Quién salta hoy?</h1><p class="sub">Cada perfil guarda sus saltos, logros y ajustes por separado, con su PIN de 4 dígitos.</p>
+<div class="card"><label>Tu nombre</label><input id="gateName" placeholder="Angel, Héctor...">
+<label>PIN de 4 dígitos</label><input id="gatePin" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+<button class="primary" id="gateBtn">Entrar</button><p id="gateMsg" style="color:#b45309;font-weight:800"></p></div></div>
+<script>
+(function(){const perfil=localStorage.getItem('saltosPerfil');
+ if(!perfil){document.getElementById('gate').style.display='block'}
+ document.getElementById('gateBtn').onclick=()=>{const n=document.getElementById('gateName').value.trim(),pin=document.getElementById('gatePin').value.trim();
+  if(!n||!/^\d{4}$/.test(pin)){document.getElementById('gateMsg').textContent='Pon tu nombre y un PIN de 4 dígitos.';return}
+  const key='saltosPin_'+n,saved=localStorage.getItem(key);
+  if(saved&&saved!==pin){document.getElementById('gateMsg').textContent='PIN incorrecto para '+n;return}
+  if(!saved)localStorage.setItem(key,pin);
+  localStorage.setItem('saltosPerfil',n);location.reload()};
+})();
+</script>
+<nav class="tabs"><button data-t="entrenar" class="on">🪢<br>Entrenar</button><button data-t="progreso">🏆<br>Progreso</button><button data-t="historial">📊<br>Historial</button><button data-t="ajustes">⚙️<br>Ajustes</button></nav>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5/pose.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3/camera_utils.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3/drawing_utils.js"></script>
@@ -71,11 +88,11 @@ body.training .stage{position:fixed;inset:0;max-height:none;aspect-ratio:auto;bo
 const $=id=>document.getElementById(id);
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&running&&!wakeLock){try{wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>wakeLock=null)}catch(e){}}});
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));$(b.dataset.t).classList.add('on');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');render()});
-if(!localStorage.getItem('saltosHistorial'))localStorage.setItem('saltosHistorial',JSON.stringify([{fecha:'19/12/2026',total:1010,series:0,mejor:100,tiempo:'18:00',rpm:212,modo:'Solo salta'}]));
-else{const h0=JSON.parse(localStorage.getItem('saltosHistorial'));let ch=false;h0.forEach(x=>{if(x.fecha==='19/12/2026'&&x.total===1010&&x.mejor===1010){x.mejor=100;x.series=0;ch=true}});if(ch)localStorage.setItem('saltosHistorial',JSON.stringify(h0))}
-let settings=JSON.parse(localStorage.getItem('saltosSettings')||'{"nombre":"Angel","peso":72,"meta":500,"voz":100,"esqueleto":1}');
+if(!localStorage.getItem('saltosHistorial_'+(localStorage.getItem('saltosPerfil')||'Angel')))localStorage.setItem('saltosHistorial_'+(localStorage.getItem('saltosPerfil')||'Angel'),JSON.stringify([{fecha:'19/12/2026',total:1010,series:0,mejor:100,tiempo:'18:00',rpm:212,modo:'Solo salta'}]));
+else{const h0=JSON.parse(localStorage.getItem('saltosHistorial_'+(localStorage.getItem('saltosPerfil')||'Angel')));let ch=false;h0.forEach(x=>{if(x.fecha==='19/12/2026'&&x.total===1010&&x.mejor===1010){x.mejor=100;x.series=0;ch=true}});if(ch)localStorage.setItem('saltosHistorial_'+(localStorage.getItem('saltosPerfil')||'Angel'),JSON.stringify(h0))}
+let settings=JSON.parse(localStorage.getItem('saltosSettings_'+(localStorage.getItem('saltosPerfil')||'Angel'))||'{"nombre":"Angel","peso":72,"meta":500,"voz":100,"esqueleto":1}');
 let total=0,serie=0,series=[],running=false,paused=false,startTime=null,elapsed=0,lastJump=0,jumpTimes=[],baseline=null,airborne=false,smoothY=null,maxRpm=0,metaCelebrada=false,ultimoIntervalo=-1,finAvisado=false,wakeLock=null,readyAt=0;
-const hist=()=>JSON.parse(localStorage.getItem('saltosHistorial')||'[]');
+const hist=()=>JSON.parse(localStorage.getItem('saltosHistorial_'+(localStorage.getItem('saltosPerfil')||'Angel'))||'[]');
 const fmt=s=>{s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')};
 const parseF=f=>{const[a,b,c]=f.split('/').map(Number);return new Date(c,b-1,a)};
 function stats(){const h=hist(),ahora=new Date(),hoy=ahora.toLocaleDateString('es-MX');
@@ -176,16 +193,16 @@ $('resetBtn').onclick=()=>{total=0;serie=0;series=[];jumpTimes=[];maxRpm=0;metaC
 $('modo').onchange=()=>{metaCelebrada=false;ultimoIntervalo=-1;finAvisado=false};
 $('saveBtn').onclick=()=>{if(serie>0)closeSerie();if(total===0)return;const h=hist();
  h.push({fecha:new Date().toLocaleDateString('es-MX'),total,series:series.length,mejor:Math.max(0,...series),tiempo:fmt(elapsed),rpm:maxRpm,modo:$('modo').value});
- localStorage.setItem('saltosHistorial',JSON.stringify(h));total=0;serie=0;series=[];jumpTimes=[];maxRpm=0;metaCelebrada=false;ultimoIntervalo=-1;finAvisado=false;elapsed=0;startTime=Date.now();$('clock').textContent='00:00';render();$('msg').textContent='Sesión guardada 💪'};
+ localStorage.setItem('saltosHistorial_'+(localStorage.getItem('saltosPerfil')||'Angel'),JSON.stringify(h));total=0;serie=0;series=[];jumpTimes=[];maxRpm=0;metaCelebrada=false;ultimoIntervalo=-1;finAvisado=false;elapsed=0;startTime=Date.now();$('clock').textContent='00:00';render();$('msg').textContent='Sesión guardada 💪'};
 $('sens').oninput=e=>$('sensVal').textContent=['','muy baja','muy baja','baja','baja','media','media','alta','alta','muy alta','máxima'][e.target.value];
 $('nombre').value=settings.nombre;$('peso').value=settings.peso;$('meta').value=settings.meta;$('voz').value=settings.voz;$('esqueleto').value=settings.esqueleto;
 $('saveSettings').onclick=()=>{settings={nombre:$('nombre').value,peso:Number($('peso').value),meta:Number($('meta').value),voz:Number($('voz').value),esqueleto:Number($('esqueleto').value)};
- localStorage.setItem('saltosSettings',JSON.stringify(settings));render();alert('Ajustes guardados')};
-$('exportBtn').onclick=()=>{const a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(localStorage.getItem('saltosHistorial'));a.download='saltos-datos.json';a.click()};
+ localStorage.setItem('saltosSettings_'+(localStorage.getItem('saltosPerfil')||'Angel'),JSON.stringify(settings));render();alert('Ajustes guardados')};
+$('exportBtn').onclick=()=>{const a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(localStorage.getItem('saltosHistorial_'+(localStorage.getItem('saltosPerfil')||'Angel')));a.download='saltos-datos.json';a.click()};
 $('importBtn').onclick=()=>$('importFile').click();
 $('importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
  r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d)||!d.every(x=>x.fecha&&typeof x.total==='number'))throw 0;
-  localStorage.setItem('saltosHistorial',JSON.stringify(d));render();alert('Datos importados: '+d.length+' entrenamientos')}catch(_){alert('Ese archivo no es un respaldo válido de Saltos')}};
+  localStorage.setItem('saltosHistorial_'+(localStorage.getItem('saltosPerfil')||'Angel'),JSON.stringify(d));render();alert('Datos importados: '+d.length+' entrenamientos')}catch(_){alert('Ese archivo no es un respaldo válido de Saltos')}};
  r.readAsText(f)};
 
 $('fsPause').onclick=()=>$('pauseBtn').click();
