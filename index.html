@@ -23,6 +23,13 @@ input,select{width:100%;padding:13px;border:1px solid #ddd0bd;border-radius:14px
 label{font-weight:800;font-size:14px}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal div{text-align:center;padding:10px 2px;border-radius:12px;background:#f4eee4}.cal .done{background:#22c55e;color:#fff;font-weight:900}
 .chart{display:flex;align-items:flex-end;gap:4px;height:140px}.chart div{flex:1;text-align:center}.chart i{display:block;background:#16a34a;border-radius:7px 7px 0 0}
 #msg{text-align:center;color:#b45309;min-height:24px;font-weight:800}
+
+body.training{padding:0;overflow:hidden}body.training .tabs,body.training h1,body.training .sub{display:none}
+body.training .stage{position:fixed;inset:0;max-height:none;aspect-ratio:auto;border-radius:0;z-index:20}
+#bigCount{display:none}body.training #bigCount{display:block;position:fixed;z-index:30;left:0;right:0;top:8vh;text-align:center;color:#fff;font-size:34vw;font-weight:900;line-height:1;text-shadow:0 6px 30px rgba(0,0,0,.55);pointer-events:none}
+#bigSerie{display:none}body.training #bigSerie{display:block;position:fixed;z-index:30;left:0;right:0;top:calc(8vh + 36vw);text-align:center;color:#fff;font-size:24px;font-weight:800;text-shadow:0 3px 16px rgba(0,0,0,.6);pointer-events:none}
+#trainBar{display:none}body.training #trainBar{display:flex;position:fixed;z-index:31;left:16px;right:16px;bottom:28px;gap:10px}
+#trainBar button{flex:1;background:rgba(255,255,255,.92);color:#17130f;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 @media(max-width:520px){.logros{grid-template-columns:repeat(2,1fr)}.count b{font-size:72px}}
 </style></head><body><div class="wrap">
 <section id="entrenar" class="on"><p class="sub" id="saludo">Buenas tardes, Angel</p><h1>¿Listo para saltar?</h1>
@@ -56,7 +63,7 @@ label{font-weight:800;font-size:14px}.cal{display:grid;grid-template-columns:rep
 <button class="sec" id="importBtn" style="width:100%;margin-top:10px">Importar mis datos</button><input type="file" id="importFile" accept="application/json" style="display:none">
 <small>Exporta de vez en cuando: tu historial vive en este navegador y si borras los datos de Safari se va con ellos.</small></div></section>
 </div>
-<nav class="tabs"><button data-t="entrenar" class="on">🪢<br>Entrenar</button><button data-t="progreso">🏆<br>Progreso</button><button data-t="historial">📊<br>Historial</button><button data-t="ajustes">⚙️<br>Ajustes</button></nav>
+<div id="bigCount">0</div><div id="bigSerie">Serie 0 · 00:00</div><div id="trainBar"><button id="fsPause">Pausar</button><button id="fsFinish">Terminar</button></div><nav class="tabs"><button data-t="entrenar" class="on">🪢<br>Entrenar</button><button data-t="progreso">🏆<br>Progreso</button><button data-t="historial">📊<br>Historial</button><button data-t="ajustes">⚙️<br>Ajustes</button></nav>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5/pose.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3/camera_utils.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3/drawing_utils.js"></script>
@@ -106,7 +113,7 @@ const LOGROS=[
 ['Leyenda','Amanecer QFB','🌅',1000,'sesiones',25],['Leyenda','Cuerda y Café','☕',1200,'racha',21],['Leyenda','Mon me Vio Saltar','❤️',1000,'mejorSesion',750],
 ['Leyenda','Navidad en Forma','🎄',1500,'mes',12000],['Leyenda','Enero PECI','🔬',2000,'racha',45],['Leyenda','68 Kilos de Músculo','🎯',5000,'tot',150000]];
 function render(ligero){const s=stats();
- $('saludo').textContent='Hola, '+settings.nombre;$('total').textContent=total;$('serie').textContent=serie;
+ $('saludo').textContent='Hola, '+settings.nombre;$('total').textContent=total;$('serie').textContent=serie;$('bigCount').textContent=total;$('bigSerie').textContent='Serie '+serie+' · '+$('clock').textContent;
  $('series').textContent=series.length+(serie>0?1:0);$('best').textContent=Math.max(0,...series,serie);
  const now=Date.now();jumpTimes=jumpTimes.filter(t=>now-t<60000);$('rpm').textContent=jumpTimes.length;
  $('goalBar').style.width=Math.min(100,s.hoyTotal/settings.meta*100)+'%';
@@ -176,5 +183,8 @@ $('importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new 
  r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d)||!d.every(x=>x.fecha&&typeof x.total==='number'))throw 0;
   localStorage.setItem('saltosHistorial',JSON.stringify(d));render();alert('Datos importados: '+d.length+' entrenamientos')}catch(_){alert('Ese archivo no es un respaldo válido de Saltos')}};
  r.readAsText(f)};
+
+$('fsPause').onclick=()=>$('pauseBtn').click();
+$('fsFinish').onclick=()=>{document.body.classList.remove('training');if(serie>0)closeSerie();window.scrollTo(0,0)};
 render();
 </script></body></html>
