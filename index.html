@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Saltos de Angel</title><meta name="theme-color" content="#f7f2ea"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Saltos"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%23f2541b%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2752%27 text-anchor=%27middle%27%3E%F0%9F%AA%A2%3C/text%3E%3C/svg%3E"><style>
+<title>Saltos de Angel v5</title><meta name="theme-color" content="#f7f2ea"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Saltos"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%23f2541b%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2752%27 text-anchor=%27middle%27%3E%F0%9F%AA%A2%3C/text%3E%3C/svg%3E"><style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f7f2ea;color:#17130f;padding-bottom:110px}
 .wrap{max-width:760px;margin:0 auto;padding:20px 16px}h1{font-size:34px;margin:8px 0}.sub{color:#7a6f63}
 .card{background:#fff;border:1px solid #eadfce;border-radius:26px;padding:20px;margin:14px 0;box-shadow:0 8px 30px rgba(90,60,20,.06)}
@@ -32,7 +32,7 @@ body.training .stage{position:fixed;inset:0;max-height:none;aspect-ratio:auto;bo
 #trainBar button{flex:1;background:rgba(255,255,255,.92);color:#17130f;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 @media(max-width:520px){.logros{grid-template-columns:repeat(2,1fr)}.count b{font-size:72px}}
 </style></head><body><div class="wrap">
-<section id="entrenar" class="on"><p class="sub" id="saludo">Buenas tardes, Angel</p><h1>¿Listo para saltar?</h1>
+<section id="entrenar" class="on"><p class="sub" id="saludo">Buenas tardes, Angel</p><h1>¿Listo para saltar? <small style="font-size:14px;color:#7a6f63">v5</small></h1>
 <div class="card"><label>Modo</label><select id="modo"><option>Solo salta</option><option>5 minutos</option><option>Meta 500</option><option>Meta 1000</option><option>Intervalos 30/30</option></select>
 <div class="stage"><video id="video" playsinline muted></video><canvas id="canvas"></canvas><div class="hud"><span class="pill" id="state">Sin cámara</span><span class="pill" id="clock">00:00</span></div></div>
 <div class="count"><b id="total">0</b><div>Serie actual: <b id="serie">0</b></div>
@@ -155,14 +155,14 @@ function onResults(res){const c=$('canvas'),ctx=c.getContext('2d');c.width=res.i
  if(!res.poseLandmarks){$('state').textContent='No te veo 👀';return}
  $('state').textContent=paused?'Pausado':'Contando 🟢';
  if(Number(settings.esqueleto)){drawConnectors(ctx,res.poseLandmarks,POSE_CONNECTIONS,{color:'#22c55e',lineWidth:3});drawLandmarks(ctx,res.poseLandmarks,{color:'#fff',fillColor:'#f2541b',radius:3})}
- if(paused||!running)return;const lm=res.poseLandmarks,hipY=(lm[23].y+lm[24].y)/2;
+ if(paused||!running)return;const lm=res.poseLandmarks,hipY=((lm[23].y+lm[24].y)/2)*.6+((lm[27].y+lm[28].y)/2)*.4;
  smoothY=smoothY===null?hipY:smoothY*.55+hipY*.45;if(baseline===null)baseline=smoothY;
- if(!airborne)baseline=baseline*.97+smoothY*.03;const lift=baseline-smoothY,thr=.024-(Number($('sens').value)-5)*.003;
+ if(!airborne)baseline=baseline*.97+smoothY*.03;const lift=baseline-smoothY,thr=.013-(Number($('sens').value)-5)*.0018;
  if(!airborne&&lift>thr){airborne=true;registerJump()}if(airborne&&lift<thr*.35)airborne=false}
 $('startBtn').onclick=async()=>{try{const pose=new Pose({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5/'+f});
  pose.setOptions({modelComplexity:1,smoothLandmarks:true,minDetectionConfidence:.6,minTrackingConfidence:.6});pose.onResults(onResults);
  const cam=new Camera($('video'),{onFrame:async()=>{await pose.send({image:$('video')})},width:720,height:960});await cam.start();
- running=true;readyAt=Date.now()+3000;startTime=readyAt-elapsed*1000;$('startBtn').textContent='Cámara activa ✓';$('startBtn').disabled=true;
+ running=true;document.body.classList.add('training');readyAt=Date.now()+3000;startTime=readyAt-elapsed*1000;$('startBtn').textContent='Cámara activa ✓';$('startBtn').disabled=true;
  $('msg').textContent='Ponte en posición… cuentas en 3 segundos';voz('En posición. Tres, dos, uno, salta.');
  try{wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>wakeLock=null)}catch(e){}
  }catch(e){$('msg').textContent='No pude abrir la cámara. Revisa el permiso.'}};
