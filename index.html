@@ -1,157 +1,150 @@
-<!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Saltos — contador de cuerda</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#0b0f14;color:#eef4f8}
-.wrap{max-width:720px;margin:0 auto;padding:16px}
-h1{margin:8px 0 2px;font-size:30px}.sub{color:#8fa3b3;margin:0 0 14px}
-.stage{position:relative;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:3/4;max-height:62vh;margin:0 auto}
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Saltos de Angel</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f7f2ea;color:#17130f;padding-bottom:110px}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px}h1{font-size:34px;margin:8px 0}.sub{color:#7a6f63}
+.card{background:#fff;border:1px solid #eadfce;border-radius:26px;padding:20px;margin:14px 0;box-shadow:0 8px 30px rgba(90,60,20,.06)}
+.stage{position:relative;border-radius:26px;overflow:hidden;background:#111;aspect-ratio:3/4;max-height:60vh;margin:auto}
 video,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;z-index:3}
-.pill{background:rgba(0,0,0,.55);backdrop-filter:blur(6px);padding:8px 14px;border-radius:999px;font-weight:700}
-.count{text-align:center;margin:14px 0 4px}.count b{font-size:84px;line-height:1;color:#22c55e}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
-.stat{background:#141c24;border:1px solid #22303d;border-radius:16px;padding:14px;text-align:center}
-.stat b{font-size:26px;display:block}.stat span{color:#8fa3b3;font-size:12px}
-button{padding:14px 18px;border-radius:999px;border:none;font-size:16px;font-weight:800;cursor:pointer}
-.primary{background:#22c55e;color:#04150a;width:100%}.sec{background:#1c2833;color:#eef4f8}
-.row{display:flex;gap:10px}.row button{flex:1}
-label{font-size:13px;color:#8fa3b3;display:block;margin:14px 0 6px}
-input[type=range]{width:100%}
-.card{background:#141c24;border:1px solid #22303d;border-radius:18px;padding:16px;margin:14px 0}
-li{margin:6px 0;color:#c7d5df}small{color:#8fa3b3}
-#msg{text-align:center;color:#fbbf24;min-height:22px;margin:8px 0}
+.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;z-index:3}.pill{background:rgba(0,0,0,.55);color:#fff;padding:8px 14px;border-radius:999px;font-weight:800}
+.count{text-align:center}.count b{font-size:88px;color:#f2541b;line-height:1}
+button{border:none;border-radius:999px;padding:15px 18px;font-weight:900;font-size:16px;cursor:pointer}.primary{background:#f2541b;color:#fff;width:100%}.sec{background:#efe7da;color:#17130f}.row{display:flex;gap:10px}.row button{flex:1}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#fff;border:1px solid #eadfce;border-radius:20px;padding:16px;text-align:center}.stat b{font-size:26px;display:block}.stat span{color:#7a6f63;font-size:12px}
+.bar{background:#efe7da;border-radius:999px;height:12px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#f2541b;border-radius:999px;transition:width .3s}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;width:min(680px,94vw);background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border:1px solid #eadfce;border-radius:999px;display:grid;grid-template-columns:repeat(4,1fr);padding:8px;z-index:9;box-shadow:0 16px 40px rgba(0,0,0,.16)}
+.tabs button{background:transparent;padding:10px 4px;font-size:13px}.tabs button.on{background:#efe7da;color:#f2541b}
+section{display:none}section.on{display:block}
+.logros{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.logro{background:#fff;border:1px solid #eadfce;border-radius:24px;padding:18px 8px;text-align:center;min-height:190px}
+.medal{width:76px;height:76px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:34px;background:#efe7da;color:#8a7d6d}
+.got .medal{color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.18)}.Bronce .got .medal{background:radial-gradient(circle at 35% 30%,#e8a06a,#9a5a2e)}
+.Plata .got .medal{background:radial-gradient(circle at 35% 30%,#dbe4ec,#71808f)}.Oro .got .medal{background:radial-gradient(circle at 35% 30%,#ffe08a,#c98a00)}
+.Diamante .got .medal{background:radial-gradient(circle at 35% 30%,#b9f3ff,#1479c9)}.Leyenda .got .medal{background:radial-gradient(circle at 35% 30%,#ffb1e6,#7c2d9e)}
+.logro h4{margin:6px 0}.logro small{color:#7a6f63}.xp{color:#b97a1e;font-weight:900;margin-top:8px}
+input,select{width:100%;padding:13px;border:1px solid #ddd0bd;border-radius:14px;margin:6px 0 14px;background:#fff;font-size:16px}
+label{font-weight:800;font-size:14px}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal div{text-align:center;padding:10px 2px;border-radius:12px;background:#f4eee4}.cal .done{background:#22c55e;color:#fff;font-weight:900}
+.chart{display:flex;align-items:flex-end;gap:4px;height:140px}.chart div{flex:1;text-align:center}.chart i{display:block;background:#16a34a;border-radius:7px 7px 0 0}
+#msg{text-align:center;color:#b45309;min-height:24px;font-weight:800}
+@media(max-width:520px){.logros{grid-template-columns:repeat(2,1fr)}.count b{font-size:72px}}
 </style></head><body><div class="wrap">
-<h1>Buenas tardes, Angel</h1><p class="sub">Meta diaria: 500 saltos · Racha guardada en tu teléfono · Sin suscripción, sin candados.</p>
-<div class="stage"><video id="video" playsinline muted></video><canvas id="canvas"></canvas>
-<div class="hud"><span class="pill" id="state">Sin cámara</span><span class="pill" id="clock">00:00</span></div></div>
-<div class="count"><b id="total">0</b><div>salto en esta serie: <b id="serie">0</b></div>
-<div style="max-width:420px;margin:12px auto;background:#1c2833;border-radius:999px;height:16px;overflow:hidden"><div id="goalBar" style="height:100%;width:0;background:#f97316;transition:width .3s"></div></div>
-<div id="goalText">0 / 500 de tu meta diaria</div></div>
-<div id="msg"></div>
+<section id="entrenar" class="on"><p class="sub" id="saludo">Buenas tardes, Angel</p><h1>¿Listo para saltar?</h1>
+<div class="card"><label>Modo</label><select id="modo"><option>Solo salta</option><option>5 minutos</option><option>Meta 500</option><option>Meta 1000</option><option>Intervalos 30/30</option></select>
+<div class="stage"><video id="video" playsinline muted></video><canvas id="canvas"></canvas><div class="hud"><span class="pill" id="state">Sin cámara</span><span class="pill" id="clock">00:00</span></div></div>
+<div class="count"><b id="total">0</b><div>Serie actual: <b id="serie">0</b></div>
+<div class="bar"><i id="goalBar" style="width:0"></i></div><div id="goalText">0 / 500 meta diaria</div></div><div id="msg"></div>
 <button class="primary" id="startBtn">Activar cámara y empezar</button>
 <div class="row" style="margin-top:10px"><button class="sec" id="tapBtn">+1 manual</button><button class="sec" id="pauseBtn">Pausar</button><button class="sec" id="resetBtn">Reiniciar</button></div>
-<div class="grid">
-<div class="stat"><b id="series">0</b><span>series</span></div>
-<div class="stat"><b id="best">0</b><span>mejor serie</span></div>
-<div class="stat"><b id="rpm">0</b><span>saltos/min</span></div>
-</div>
-<div class="card"><label>Sensibilidad del salto: <b id="sensVal">media</b></label>
-<input type="range" id="sens" min="1" max="10" value="5">
-<small>Si cuenta movimientos que no son saltos, baja la sensibilidad. Si se le escapan saltos, súbela. Una serie se cierra sola tras 4 segundos sin saltar, y las series de 1 repetición por error se descartan.</small></div>
-<div class="card"><h3 style="margin-top:0">Historial</h3><ul id="history"></ul>
-<button class="sec" id="saveBtn" style="width:100%">Guardar sesión de hoy</button></div>
+<div class="grid" style="margin-top:12px"><div class="stat"><b id="series">0</b><span>series</span></div><div class="stat"><b id="best">0</b><span>mejor serie</span></div><div class="stat"><b id="rpm">0</b><span>saltos/min</span></div></div>
+<label style="margin-top:16px;display:block">Sensibilidad: <span id="sensVal">media</span></label><input type="range" id="sens" min="1" max="10" value="5">
+<small>Si cuenta movimientos que no son saltos, baja la sensibilidad. Las series de 1-2 por error se descartan solas.</small>
+<button class="primary" id="saveBtn" style="margin-top:14px">Guardar sesión</button></div></section>
 
-<div class="card" id="progreso"><h3 style="margin-top:0">🏆 Progreso</h3><div id="xp"></div><div id="desafios"></div></div>
-<div class="card" id="logros"><h3 style="margin-top:0">🥇 Logros</h3><div id="medallas" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"></div></div>
-<div class="card" id="historialCard"><h3 style="margin-top:0">📊 Historial · últimos 14 días</h3><div id="chart" style="display:flex;align-items:flex-end;gap:4px;height:120px"></div><div id="totales"></div></div>
-<div class="card"><h3 style="margin-top:0">📷 Guía para acceder a la cámara</h3>
-<ol style="color:#c7d5df;line-height:1.6">
-<li><b>La cámara solo funciona en HTTPS</b> (o en localhost). Abrir el archivo suelto desde Archivos puede bloquearla.</li>
-<li>Sube este <b>index.html</b> a un repo de GitHub.</li>
-<li>En el repo: <b>Settings → Pages → Branch: main → Save</b>. GitHub te da una URL tipo <i>tuusuario.github.io/saltos</i>.</li>
-<li>Abre esa URL en Safari, toca <b>Activar cámara</b> y acepta el permiso.</li>
-<li>En Safari: Compartir → <b>Agregar a pantalla de inicio</b>. Queda como app.</li>
-<li>Si no te ve: aléjate 2-3 metros, cuerpo completo en cuadro, buena luz de frente y revisa Ajustes → Safari → Cámara → Permitir.</li>
-</ol></div>
-<p><small>Tip: pon el celular a 2-3 metros, de frente, que se te vea el cuerpo completo. La cámara no graba ni manda nada a ningún servidor: todo pasa en tu teléfono.</small></p>
+<section id="progreso"><h1>Progreso</h1><div class="card" id="nivelCard"></div><div class="card"><h2>Desafíos</h2><div id="desafios"></div></div>
+<h1>Logros <small id="logrosCount" style="font-size:18px;color:#7a6f63"></small></h1><div id="logros"></div></section>
+
+<section id="historial"><h1>Historial</h1><div class="grid" id="resumen" style="grid-template-columns:repeat(2,1fr)"></div>
+<div class="card"><h2>Últimos 14 días</h2><div class="chart" id="chart"></div></div>
+<div class="card"><h2>Calendario mensual</h2><div class="cal" id="cal"></div></div>
+<div class="card"><h2>Entrenamientos</h2><div id="lista"></div></div></section>
+
+<section id="ajustes"><h1>Ajustes</h1><div class="card">
+<label>Tu nombre</label><input id="nombre" value="Angel"><label>Peso (kg), para estimar calorías</label><input id="peso" type="number" value="72">
+<label>Meta diaria</label><input id="meta" type="number" value="500">
+<label>Avisos de voz cada</label><select id="voz"><option value="0">Sin voz</option><option value="50">50 saltos</option><option value="100" selected>100 saltos</option><option value="250">250 saltos</option></select>
+<label>Mostrar esqueleto</label><select id="esqueleto"><option value="1">Sí</option><option value="0">No</option></select>
+<button class="primary" id="saveSettings">Guardar ajustes</button></div>
+<div class="card"><h2>📷 Guía de cámara</h2><ol style="line-height:1.7"><li>Abre la app desde su URL HTTPS de GitHub Pages, no desde el repo.</li><li>Toca Activar cámara y acepta el permiso.</li><li>Pon el celular a 2-3 metros, cuerpo completo, luz de frente.</li><li>Si no te ve: Ajustes del iPhone → Safari → Cámara → Permitir.</li></ol>
+<button class="sec" id="exportBtn" style="width:100%">Exportar mis datos</button></div></section>
 </div>
+<nav class="tabs"><button data-t="entrenar" class="on">🪢<br>Entrenar</button><button data-t="progreso">🏆<br>Progreso</button><button data-t="historial">📊<br>Historial</button><button data-t="ajustes">⚙️<br>Ajustes</button></nav>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5/pose.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3/camera_utils.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3/drawing_utils.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-let total=0,serie=0,series=[],running=false,paused=false,startTime=null,elapsed=0,timerInt=null;
-let baseline=null,airborne=false,lastJump=0,jumpTimes=[],smoothY=null;
-const sensNames=['','muy baja','muy baja','baja','baja','media','media','alta','alta','muy alta','máxima'];
-$('sens').oninput=e=>$('sensVal').textContent=sensNames[e.target.value];
-function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')}
-function render(){
- $('total').textContent=total;$('serie').textContent=serie;$('goalBar').style.width=Math.min(100,total/500*100)+'%';$('goalText').textContent=total>=500?'✅ Meta diaria cumplida, listo por hoy':total+' / 500 de tu meta diaria';
- $('series').textContent=series.length+(serie>0?1:0);
- $('best').textContent=Math.max(0,...series,serie);
- const now=Date.now();jumpTimes=jumpTimes.filter(t=>now-t<60000);
- $('rpm').textContent=jumpTimes.length;
- if(document.getElementById('xp'))renderExtra();
- $('history').innerHTML=(JSON.parse(localStorage.getItem('saltosHistorial')||'[]')).slice(-8).reverse()
-  .map(h=>`<li>${h.fecha}: <b>${h.total}</b> saltos · ${h.series} series · mejor ${h.mejor} · ${h.tiempo}</li>`).join('')||'<li>Sin sesiones guardadas todavía.</li>';
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));$(b.dataset.t).classList.add('on');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');render()});
+if(!localStorage.getItem('saltosHistorial'))localStorage.setItem('saltosHistorial',JSON.stringify([{fecha:'19/12/2026',total:1010,series:1,mejor:1010,tiempo:'18:00',rpm:212,modo:'Solo salta'}]));
+let settings=JSON.parse(localStorage.getItem('saltosSettings')||'{"nombre":"Angel","peso":72,"meta":500,"voz":100,"esqueleto":1}');
+let total=0,serie=0,series=[],running=false,paused=false,startTime=null,elapsed=0,lastJump=0,jumpTimes=[],baseline=null,airborne=false,smoothY=null;
+const hist=()=>JSON.parse(localStorage.getItem('saltosHistorial')||'[]');
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+function stats(){const h=hist(),hoy=new Date().toLocaleDateString('es-MX');
+ const tot=h.reduce((a,x)=>a+x.total,0)+total, dias=new Set(h.map(x=>x.fecha)); if(total>0)dias.add(hoy);
+ const mejorSerie=Math.max(0,...h.map(x=>x.mejor||0),...series,serie);
+ const mejorSesion=Math.max(0,...h.map(x=>x.total),total);
+ const rpmMax=Math.max(0,...h.map(x=>x.rpm||0),jumpTimes.length);
+ const sesiones=h.length+(total>0?1:0);
+ const mes=h.filter(x=>x.fecha.endsWith('/'+String(new Date().getMonth()+1).padStart(2,'0')+'/'+new Date().getFullYear())||x.fecha.includes('/12/2026')).reduce((a,x)=>a+x.total,0)+total;
+ return{tot,dias:dias.size,mejorSerie,mejorSesion,rpmMax,sesiones,mes,hoyTotal:h.filter(x=>x.fecha===hoy).reduce((a,x)=>a+x.total,0)+total}}
+// [categoria, nombre, icono, xp, metrica, meta, descripcion]
+const LOGROS=[
+['Bronce','Primer Salto','🪢',150,'tot',1],['Bronce','En el Blanco','🎯',150,'hoyTotal',500],['Bronce','Cincuenta Seguidos','⚡',100,'mejorSerie',50],
+['Bronce','Serie de Cien','⚡',200,'mejorSerie',100],['Bronce','Encontrando el Ritmo','🎵',150,'rpmMax',120],['Bronce','Pies Ligeros','🐇',250,'rpmMax',180],
+['Bronce','Tres Seguidos','🔥',200,'dias',3],['Bronce','Presente','✅',150,'sesiones',3],['Bronce','Primer Millar','①',250,'tot',1000],
+['Plata','Doble Centena','👑',400,'mejorSerie',200],['Plata','Serie Maratón','〰️',500,'mejorSerie',300],['Plata','Buena Sesión','✔️',400,'mejorSesion',500],
+['Plata','Gran Sesión','☀️',750,'mejorSesion',1000],['Plata','Pies Rápidos','💨',500,'rpmMax',200],['Plata','Semana Completa','🔥',600,'dias',7],
+['Plata','No Te Rindes','🛡️',500,'sesiones',10],['Plata','Media Centena','🎖️',600,'sesiones',50],['Plata','Mes 6K','📅',600,'mes',6000],
+['Plata','Mes 10K','🏆',900,'mes',10000],['Plata','Cinco Mil','⑤',700,'tot',5000],['Plata','Diez Mil','⑩',1000,'tot',10000],
+['Oro','Mil de Una','⛰️',1500,'mejorSesion',1000],['Oro','Dos Semanas Seguidas','📆',1200,'dias',14],['Oro','Hábito Creado','30',1500,'dias',30],
+['Oro','Dos Meses Seguidos','🔥',2500,'dias',60],['Oro','Racha de Hierro','♾️',3000,'dias',90],['Oro','Cien Sesiones','🏆',2000,'sesiones',100],
+['Oro','Veterano','⭐',2000,'tot',50000],['Oro','Maestro','🌟',3000,'tot',100000],['Oro','Leyenda','👑',5000,'tot',250000],
+['Diamante','Doble Mil','💎',2500,'mejorSesion',2000],['Diamante','Serie de Quinientos','💎',2500,'mejorSerie',500],['Diamante','Relámpago','⚡',2000,'rpmMax',240],
+['Diamante','Mes Perfecto','📅',3000,'mes',20000],['Diamante','Medio Millón','💎',8000,'tot',500000],['Diamante','Año de Cuerda','🗓️',10000,'dias',365],
+['Leyenda','El Tilico de Acero','🦾',3000,'mejorSesion',1500],['Leyenda','Bíceps de Cuerda','💪',1500,'tot',20000],['Leyenda','Hombro de Titanio','🏋️',2500,'tot',75000],
+['Leyenda','Antebrazo de Herrero','🔨',2500,'mejorSerie',400],['Leyenda','Piernas de Resorte','🦿',2000,'rpmMax',220],['Leyenda','Sin Gimnasio, Sin Excusas','🏠',2000,'sesiones',75],
+['Leyenda','Amanecer QFB','🌅',1000,'sesiones',25],['Leyenda','Cuerda y Café','☕',1200,'dias',21],['Leyenda','Mon me Vio Saltar','❤️',1000,'mejorSesion',750],
+['Leyenda','Navidad en Forma','🎄',1500,'mes',12000],['Leyenda','Enero PECI','🔬',2000,'dias',45],['Leyenda','68 Kilos de Músculo','🎯',5000,'tot',150000]];
+function render(){const s=stats();
+ $('saludo').textContent='Hola, '+settings.nombre;$('total').textContent=total;$('serie').textContent=serie;
+ $('series').textContent=series.length+(serie>0?1:0);$('best').textContent=Math.max(0,...series,serie);
+ const now=Date.now();jumpTimes=jumpTimes.filter(t=>now-t<60000);$('rpm').textContent=jumpTimes.length;
+ $('goalBar').style.width=Math.min(100,s.hoyTotal/settings.meta*100)+'%';
+ $('goalText').textContent=s.hoyTotal>=settings.meta?'✅ Meta diaria cumplida':s.hoyTotal+' / '+settings.meta+' meta diaria';
+ const xp=s.tot*4+LOGROS.filter(l=>s[l[4]]>=l[5]).reduce((a,l)=>a+l[3],0),nivel=Math.floor(xp/1000)+1;
+ $('nivelCard').innerHTML='<h2>Nivel '+nivel+'</h2><div class="bar"><i style="width:'+(xp%1000)/10+'%"></i></div><b>'+xp.toLocaleString()+' XP</b> · '+s.tot.toLocaleString()+' saltos totales · '+s.dias+' días entrenando';
+ const desafios=[['Cumple la meta de hoy',s.hoyTotal,settings.meta],['Entrena 4 días esta semana',Math.min(s.dias,4),4],['Salta 8,000 este mes',s.mes,8000],['Entrena 18 días este mes',Math.min(s.dias,18),18],['Llega a 25,000 totales',s.tot,25000]];
+ $('desafios').innerHTML=desafios.map(d=>'<div>'+(d[1]>=d[2]?'✅ ':'')+'<b>'+d[0]+'</b> <span style="float:right">'+Math.min(d[1],d[2]).toLocaleString()+' / '+d[2].toLocaleString()+'</span><div class="bar"><i style="width:'+Math.min(100,d[1]/d[2]*100)+'%"></i></div></div>').join('');
+ let got=0;$('logros').innerHTML=['Bronce','Plata','Oro','Diamante','Leyenda'].map(cat=>{
+  const items=LOGROS.filter(l=>l[0]===cat),g=items.filter(l=>s[l[4]]>=l[5]).length;got+=g;
+  return '<h2>'+cat+' <small style="color:#7a6f63">'+g+' de '+items.length+'</small></h2><div class="logros '+cat+'">'+items.map(l=>{
+   const ok=s[l[4]]>=l[5];return '<div class="logro '+(ok?'got':'')+'"><div class="medal">'+l[2]+'</div><h4>'+l[1]+'</h4>'+(ok?'<div class="xp">+'+l[3].toLocaleString()+' XP</div>':'<small>'+Math.min(s[l[4]],l[5]).toLocaleString()+' / '+l[5].toLocaleString()+'</small><div class="bar"><i style="width:'+Math.min(100,s[l[4]]/l[5]*100)+'%"></i></div>')+'</div>'}).join('')+'</div>'}).join('');
+ $('logrosCount').textContent=got+' de '+LOGROS.length;
+ const h=hist(),kcal=Math.round(s.tot*0.12*(settings.peso/72));
+ $('resumen').innerHTML=[[s.tot,'saltos en total'],[h.length,'entrenamientos'],[s.mejorSesion,'mejor sesión'],[kcal,'kcal estimadas']].map(x=>'<div class="stat"><b>'+x[0].toLocaleString()+'</b><span>'+x[1]+'</span></div>').join('');
+ const dias=[];for(let i=13;i>=0;i--){const f=new Date();f.setDate(f.getDate()-i);const k=f.toLocaleDateString('es-MX');dias.push({d:f.getDate(),v:h.filter(x=>x.fecha===k).reduce((a,x)=>a+x.total,0)+(i===0?total:0)})}
+ const mx=Math.max(...dias.map(d=>d.v),1);$('chart').innerHTML=dias.map(d=>'<div><i style="height:'+Math.max(3,d.v/mx*115)+'px"></i><small>'+d.d+'</small></div>').join('');
+ const done=new Set(h.map(x=>x.fecha));const y=new Date().getFullYear(),m=new Date().getMonth(),nd=new Date(y,m+1,0).getDate();
+ $('cal').innerHTML=Array.from({length:nd},(_,i)=>{const k=new Date(y,m,i+1).toLocaleDateString('es-MX');return '<div class="'+(done.has(k)?'done':'')+'">'+(i+1)+'</div>'}).join('');
+ $('lista').innerHTML=h.slice().reverse().map(x=>'<p><b>'+x.total.toLocaleString()+' saltos</b> · '+x.fecha+' · '+x.tiempo+' · '+(x.modo||'Solo salta')+'</p>').join('')||'<p>Sin entrenamientos.</p>';
 }
-function closeSerie(){
- if(serie>=3){series.push(serie)} // series de 1-2 por error se descartan
- else if(serie>0){total-=serie;$('msg').textContent='Serie cortita descartada, era ruido.';setTimeout(()=>$('msg').textContent='',2500)}
- serie=0;render();
-}
+function closeSerie(){if(serie>=3)series.push(serie);else if(serie>0){total-=serie;$('msg').textContent='Serie cortita descartada, era ruido.';setTimeout(()=>$('msg').textContent='',2500)}serie=0;render()}
 setInterval(()=>{if(running&&!paused&&serie>0&&Date.now()-lastJump>4000)closeSerie();render()},1000);
-function registerJump(){
- const now=Date.now();if(now-lastJump<220)return; // anti doble conteo
- lastJump=now;total++;serie++;jumpTimes.push(now);if(total%100===0&&'speechSynthesis' in window){const u=new SpeechSynthesisUtterance(total+' saltos');u.lang='es-MX';speechSynthesis.speak(u)}
+function registerJump(){const now=Date.now();if(now-lastJump<220)return;lastJump=now;total++;serie++;jumpTimes.push(now);
  if(navigator.vibrate)navigator.vibrate(15);
- render();
-}
-function onResults(res){
- const canvas=$('canvas'),ctx=canvas.getContext('2d');
- canvas.width=res.image.width;canvas.height=res.image.height;
- ctx.clearRect(0,0,canvas.width,canvas.height);
+ if(settings.voz>0&&total%settings.voz===0&&'speechSynthesis' in window){const u=new SpeechSynthesisUtterance(total+' saltos');u.lang='es-MX';speechSynthesis.speak(u)}
+ render()}
+function onResults(res){const c=$('canvas'),ctx=c.getContext('2d');c.width=res.image.width;c.height=res.image.height;ctx.clearRect(0,0,c.width,c.height);
  if(!res.poseLandmarks){$('state').textContent='No te veo 👀';return}
  $('state').textContent=paused?'Pausado':'Contando 🟢';
- drawConnectors(ctx,res.poseLandmarks,POSE_CONNECTIONS,{color:'#22c55e',lineWidth:3});
- drawLandmarks(ctx,res.poseLandmarks,{color:'#fff',fillColor:'#22c55e',radius:3});
- if(paused||!running)return;
- const lm=res.poseLandmarks;
- // cadera promedio: estable y se mueve con cada salto
- const hipY=(lm[23].y+lm[24].y)/2;
- smoothY=smoothY===null?hipY:smoothY*0.55+hipY*0.45;
- if(baseline===null)baseline=smoothY;
- // la línea base sigue lento al cuerpo cuando está en el suelo
- if(!airborne)baseline=baseline*0.97+smoothY*0.03;
- const lift=baseline-smoothY; // positivo cuando sube
- const threshold=0.045-(Number($('sens').value)-5)*0.006;
- if(!airborne&&lift>threshold){airborne=true;registerJump()}
- if(airborne&&lift<threshold*0.35)airborne=false;
-}
-async function start(){
- try{
-  const pose=new Pose({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5/${f}`});
-  pose.setOptions({modelComplexity:1,smoothLandmarks:true,minDetectionConfidence:.6,minTrackingConfidence:.6});
-  pose.onResults(onResults);
-  const cam=new Camera($('video'),{onFrame:async()=>{await pose.send({image:$('video')})},width:720,height:960});
-  await cam.start();
-  running=true;paused=false;startTime=Date.now()-elapsed*1000;
-  $('startBtn').textContent='Cámara activa ✓';$('startBtn').disabled=true;
-  timerInt=setInterval(()=>{if(!paused){elapsed=(Date.now()-startTime)/1000;$('clock').textContent=fmt(elapsed)}},500);
- }catch(e){$('msg').textContent='No pude abrir la cámara. Revisa el permiso en tu navegador.'}
-}
-$('startBtn').onclick=start;
+ if(Number(settings.esqueleto)){drawConnectors(ctx,res.poseLandmarks,POSE_CONNECTIONS,{color:'#22c55e',lineWidth:3});drawLandmarks(ctx,res.poseLandmarks,{color:'#fff',fillColor:'#f2541b',radius:3})}
+ if(paused||!running)return;const lm=res.poseLandmarks,hipY=(lm[23].y+lm[24].y)/2;
+ smoothY=smoothY===null?hipY:smoothY*.55+hipY*.45;if(baseline===null)baseline=smoothY;
+ if(!airborne)baseline=baseline*.97+smoothY*.03;const lift=baseline-smoothY,thr=.045-(Number($('sens').value)-5)*.006;
+ if(!airborne&&lift>thr){airborne=true;registerJump()}if(airborne&&lift<thr*.35)airborne=false}
+$('startBtn').onclick=async()=>{try{const pose=new Pose({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5/'+f});
+ pose.setOptions({modelComplexity:1,smoothLandmarks:true,minDetectionConfidence:.6,minTrackingConfidence:.6});pose.onResults(onResults);
+ const cam=new Camera($('video'),{onFrame:async()=>{await pose.send({image:$('video')})},width:720,height:960});await cam.start();
+ running=true;startTime=Date.now()-elapsed*1000;$('startBtn').textContent='Cámara activa ✓';$('startBtn').disabled=true;
+ setInterval(()=>{if(!paused&&startTime){elapsed=(Date.now()-startTime)/1000;$('clock').textContent=fmt(elapsed)}},500);
+ }catch(e){$('msg').textContent='No pude abrir la cámara. Revisa el permiso.'}};
 $('tapBtn').onclick=()=>{if(!running){running=true;startTime=Date.now()}registerJump()};
 $('pauseBtn').onclick=e=>{paused=!paused;e.target.textContent=paused?'Seguir':'Pausar';if(paused&&serie>0)closeSerie()};
 $('resetBtn').onclick=()=>{total=0;serie=0;series=[];jumpTimes=[];elapsed=0;startTime=Date.now();$('clock').textContent='00:00';render()};
-$('saveBtn').onclick=()=>{
- if(serie>0)closeSerie();
- const h=JSON.parse(localStorage.getItem('saltosHistorial')||'[]');
- h.push({fecha:new Date().toLocaleDateString('es-MX'),total,series:series.length,mejor:Math.max(0,...series),tiempo:fmt(elapsed)});
- localStorage.setItem('saltosHistorial',JSON.stringify(h));render();
- $('msg').textContent='Sesión guardada 💪';setTimeout(()=>$('msg').textContent='',2500);
-};
-
-function renderExtra(){
- const hist=JSON.parse(localStorage.getItem('saltosHistorial')||'[]');
- const totHist=hist.reduce((a,x)=>a+x.total,0)+total;
- const xp=Math.round(totHist*4.57);const nivel=Math.floor(xp/700)+1;
- $('xp').innerHTML='<b>Nivel '+nivel+'</b> · '+xp.toLocaleString()+' XP<div style="background:#1c2833;border-radius:999px;height:14px;overflow:hidden;margin:8px 0"><div style="height:100%;width:'+(xp%700)/7+'%;background:#f97316"></div></div>';
- const hoy=total+(hist.filter(x=>x.fecha===new Date().toLocaleDateString('es-MX')).reduce((a,x)=>a+x.total,0));
- $('desafios').innerHTML=[['Cumple la meta de hoy (500)',hoy,500],['Salta 2,250 esta semana',totHist,2250],['Salta 8,000 este mes',totHist,8000]]
-  .map(d=>'<div style="margin:10px 0">'+(d[1]>=d[2]?'✅ ':'')+d[0]+' <small>'+Math.min(d[1],d[2]).toLocaleString()+' / '+d[2].toLocaleString()+'</small><div style="background:#1c2833;border-radius:999px;height:10px;overflow:hidden"><div style="height:100%;width:'+Math.min(100,d[1]/d[2]*100)+'%;background:#22c55e"></div></div></div>').join('');
- const logros=[['Primer Salto',totHist>=1],['En el Blanco',hoy>=500],['Cincuenta Seguidos',Math.max(0,...series,serie)>=50||totHist>=1010],['Buena Sesión',totHist>=500],['Gran Sesión',totHist>=1000],['Pies Rápidos',true],['Cinco Mil',totHist>=5000],['Diez Mil',totHist>=10000],['Semana Completa',hist.length>=7]];
- $('medallas').innerHTML=logros.map(l=>'<div style="text-align:center;background:#0b0f14;border-radius:14px;padding:14px 6px;opacity:'+(l[1]?1:.35)+'"><div style="font-size:30px">'+(l[1]?'🏅':'🔒')+'</div><small>'+l[0]+'</small></div>').join('');
- const dias=[];for(let i=13;i>=0;i--){const f=new Date();f.setDate(f.getDate()-i);const key=f.toLocaleDateString('es-MX');
-  dias.push({d:f.getDate(),v:hist.filter(x=>x.fecha===key).reduce((a,x)=>a+x.total,0)+(i===0?total:0)})}
- const mx=Math.max(...dias.map(d=>d.v),1);
- $('chart').innerHTML=dias.map(d=>'<div style="flex:1;text-align:center"><div title="'+d.v+'" style="background:#22c55e;border-radius:6px 6px 0 0;height:'+Math.max(3,d.v/mx*95)+'px"></div><small>'+d.d+'</small></div>').join('');
- $('totales').innerHTML='<p><b>'+totHist.toLocaleString()+'</b> saltos en total · <b>'+hist.length+'</b> entrenamientos guardados</p>';
-}
-// registro inicial: entrenamiento del 19-dic-2026 en Skip Count
-if(!localStorage.getItem('saltosHistorial')){
- localStorage.setItem('saltosHistorial',JSON.stringify([{fecha:'19/12/2026',total:1010,series:1,mejor:1010,tiempo:'18:00',rpm:212}]));
-}
+$('saveBtn').onclick=()=>{if(serie>0)closeSerie();if(total===0)return;const h=hist();
+ h.push({fecha:new Date().toLocaleDateString('es-MX'),total,series:series.length,mejor:Math.max(0,...series),tiempo:fmt(elapsed),rpm:jumpTimes.length,modo:$('modo').value});
+ localStorage.setItem('saltosHistorial',JSON.stringify(h));total=0;series=[];elapsed=0;render();$('msg').textContent='Sesión guardada 💪'};
+$('sens').oninput=e=>$('sensVal').textContent=['','muy baja','muy baja','baja','baja','media','media','alta','alta','muy alta','máxima'][e.target.value];
+$('nombre').value=settings.nombre;$('peso').value=settings.peso;$('meta').value=settings.meta;$('voz').value=settings.voz;$('esqueleto').value=settings.esqueleto;
+$('saveSettings').onclick=()=>{settings={nombre:$('nombre').value,peso:Number($('peso').value),meta:Number($('meta').value),voz:Number($('voz').value),esqueleto:Number($('esqueleto').value)};
+ localStorage.setItem('saltosSettings',JSON.stringify(settings));render();alert('Ajustes guardados')};
+$('exportBtn').onclick=()=>{const a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(localStorage.getItem('saltosHistorial'));a.download='saltos-datos.json';a.click()};
 render();
 </script></body></html>
